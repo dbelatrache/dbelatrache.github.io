@@ -56,7 +56,7 @@ footer{background:light-dark(#0b5d78,#071c2b);color:#fff}footer a{color:#fff}.fo
 @media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
 @media print{.bar,.scene,.lab,.tools,.chips,.act,#more,#copy,#about{display:none}:root{color-scheme:light}body{font-size:12px}.band{padding-block:16px}li,.cv>div,.find article{break-inside:avoid}}
 </style></head><body>
-<div class="bar"><nav aria-label="Main"><a href="#findings"><span class="a">النتائج</span><span class="e">Findings</span></a><a href="#publications"><span class="a">المنشورات</span><span class="e">Publications</span></a><a href="#citations"><span class="a">الاستشهادات</span><span class="e">Citations</span></a><a href="#career"><span class="a">المسار</span><span class="e">Career</span></a><a href="#contact"><span class="a">التواصل</span><span class="e">Contact</span></a></nav>
+<div class="bar"><nav aria-label="Main"><a href="#findings"><span class="a">النتائج</span><span class="e">Findings</span></a><a href="#publications"><span class="a">المنشورات</span><span class="e">Publications</span></a><a href="#citations"><span class="a">الاستشهادات</span><span class="e">Citations</span></a><a href="#career"><span class="a">المسار</span><span class="e">Career</span></a><a href="tools.html"><span class="a">الأدوات</span><span class="e">Tools</span></a><a href="#contact"><span class="a">التواصل</span><span class="e">Contact</span></a></nav>
 <button id="theme" type="button" aria-label="Light or dark theme"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="#fff"/></svg></button><button id="lang" type="button"><span class="a" lang="en">English</span><span class="e" lang="ar">العربية</span></button></div>
 
 <header class="hero"><div class="band intro" style="padding-bottom:8px;padding-top:clamp(28px,4.5vw,64px)"><div><h1><bdi>Djamel Belatrache</bdi></h1><p class="role"><span class="a">أستاذ محاضر (ب) في الطاقات المتجددة، جامعة قاصدي مرباح ورقلة، الجزائر</span><span class="e">Associate Professor (B) of Renewable Energies, Kasdi Merbah University Ouargla, Algeria</span></p></div>
@@ -192,7 +192,7 @@ $('copy').onclick=e=>copy($('copy'),'belatrache.djamel@univ-ouargla.dz');
 $('q').oninput=$('sort').onchange=list;$('depth').oninput=depth;
 $('more').onclick=()=>{all=!all;list()};
 addEventListener('beforeprint',()=>{all=true;list()});
-const links=[...document.querySelectorAll('.bar nav a')],seen=new IntersectionObserver(es=>es.forEach(e=>links.find(a=>a.hash==='#'+e.target.id).classList.toggle('on',e.isIntersecting)),{rootMargin:'-45% 0px -50%'});
+const links=[...document.querySelectorAll('.bar nav a[href^="#"]')],seen=new IntersectionObserver(es=>es.forEach(e=>links.find(a=>a.hash==='#'+e.target.id).classList.toggle('on',e.isIntersecting)),{rootMargin:'-45% 0px -50%'});
 links.forEach(a=>seen.observe(document.querySelector(a.hash)));
 let l=fromHash();try{l=l||localStorage.getItem('lang')}catch{}
 if(l==='ar'||l==='en')lang(l);

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<title>Desert energy tools</title>
+<meta name="description" content="Free calculators by Djamel Belatrache: earth-air heat exchanger, wall insulation and solar panel output in hot climates. Equations and sources included.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://dbelatrache.github.io/tools.html">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10262f,#eef4f4);--mute:light-dark(#4b626b,#a9bfc5);--line:light-dark(#d5dee0,#28404a);--sky:light-dark(#0b5d78,#071c2b);--link:light-dark(#0b5d78,#7fd3ea);--hot:#e2492a;--cool:#2aa9d2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+html[lang=ar] .e,html[lang=en] .a{display:none}
+.band,.bar{padding-inline:max(16px,5vw,calc((100vw - 1240px)/2))}.band{padding-block:clamp(40px,5vw,76px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1}h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2}h3{font-size:17px}a{color:var(--link)}:focus-visible{outline:3px solid #ff8a5c;outline-offset:2px}
+button,input,select{font:inherit;color:inherit;min-height:44px}button{cursor:pointer}
+.bar{position:sticky;top:0;z-index:5;background:var(--sky);color:#fff;display:flex;align-items:center;gap:8px 14px;min-height:60px}.bar nav{display:flex;gap:20px;flex:1;overflow-x:auto;scrollbar-width:none}.bar a{flex:none;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}.bar a:hover{text-decoration:underline}
+.bar button{flex:none;background:#ffffff1f;color:#fff;border:0;border-radius:22px;padding:0 16px}#theme{width:44px;padding:0;display:grid;place-items:center}
+.top{background:var(--sky);color:#fff;padding-block:28px 36px}.top p{max-width:62ch;margin-top:12px;font-size:18px;font-weight:300}
+section.sand{background:light-dark(#fdf1d8,#221a10)}section>p{color:var(--mute);max-width:66ch;margin-top:8px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 48px;margin-top:28px;align-items:start}
+.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-items:end}.in h3,.wide{grid-column:1/-1}.in h3{border-top:1px solid var(--line);padding-top:14px}
+label{font-size:14px;line-height:1.4;color:var(--mute);display:block}input,select{width:100%;display:block;margin-top:4px;padding:8px 12px;font-size:16px;border:1px solid light-dark(#7b9099,#64818c);border-radius:10px;background:var(--bg);color:var(--ink)}html[lang=ar] input{direction:ltr;text-align:right}[aria-invalid=true]{border:2px solid var(--hot)}
+.out{border-radius:20px;background:light-dark(#0b5d78,#0e3a4d);color:#fff;padding:clamp(18px,2.6vw,32px);position:sticky;top:76px}.big{font-size:clamp(46px,6vw,76px);line-height:1.05;font-weight:700;letter-spacing:-.02em}.big+p{font-size:17px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:20px}.kv b{display:block;font-size:21px;line-height:1.3}.kv div{font-size:14px;line-height:1.4}
+.pic{display:block;width:100%;height:210px;margin-top:20px;overflow:visible}.pic text{font:500 13px Alexandria,Tahoma,sans-serif;fill:#fff}
+.msg{margin-top:16px;padding:10px 14px;border-radius:10px;background:#ffffff1f;font-size:15px}.msg:empty{display:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btns button{border:1px solid #ffffff8c;background:none;border-radius:22px;padding:0 18px}.btns button:hover{background:#ffffff26}
+.how{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px 48px;font-size:15px}.how h3{margin-bottom:6px}.how p+p{margin-top:8px}
+.eq{direction:ltr;text-align:left;font:15px/1.9 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.lay{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;grid-column:1/-1}.lay button,.add{border:1px solid light-dark(#7b9099,#64818c);background:none;border-radius:10px}.lay button{padding:0}.add{padding:0 18px;justify-self:start;grid-column:1/-1}
+.rows{display:grid;gap:12px;margin-top:22px}.rows p{display:flex;justify-content:space-between;gap:12px;font-size:14px}.rows i{display:block;height:16px;border-radius:8px;margin-top:4px;background:#ffd07a}
+footer{background:var(--sky);color:#fff;padding-block:32px}footer a{color:#fff}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+.hm{display:none}@media(max-width:600px){.nm{display:none}.hm{display:inline}.bar nav{gap:14px;font-size:15px}.bar{gap:8px}}@media(max-width:480px){.lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.lay label:first-child{grid-column:1/-1}.big{font-size:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="bar"><nav aria-label="Main"><a href="./"><b class="nm">Djamel Belatrache</b><b class="hm"><span class="a">الرئيسية</span><span class="e">Home</span></b></a><a href="#earth"><span class="a">الأنبوب المدفون</span><span class="e">Buried pipe</span></a><a href="#wall"><span class="a">العزل</span><span class="e">Insulation</span></a><a href="#solar"><span class="a">الألواح</span><span class="e">Solar panels</span></a></nav><button id="theme" type="button" aria-label="Light or dark theme"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="#fff"/></svg></button><button id="lang" type="button"><span class="a" lang="en">English</span><span class="e" lang="ar">العربية</span></button></div>
+<header class="top band" style="padding-block:28px 36px"><h1><span class="a">أدوات الطاقة في الصحراء</span><span class="e">Desert energy tools</span></h1><p><span class="a">ثلاث حاسبات مجانية للبحث والتدريس. تتغير النتائج أثناء الكتابة، والمعادلات مذكورة تحت كل أداة.</span><span class="e">Three free calculators for research and teaching. Results update as you type, and the equations are under each tool.</span></p></header>
+<main>
+<section class="band" id="earth"><h2><span class="a">المبادل الحراري الأرضي</span><span class="e">Earth-air heat exchanger</span></h2><p><span class="a">كم تصبح حرارة الهواء بعد مروره في أنبوب مدفون؟</span><span class="e">How cool is the air after passing through a buried pipe?</span></p><div class="tool"><div class="in" id="earth-in"></div><div class="out" id="earth-out"></div></div>
+<div class="how"><div><h3><span class="a">المعادلات</span><span class="e">Equations</span></h3><p class="eq">Ts(z,t) = Tm − A·e^(−z√(π/365α)) · cos[2π/365·(t − t0 − (z/2)√(365/πα))]<br>Tout = Ts + (Tin − Ts)·e^(−L/(ṁ·cp·R))<br>R = 1/(h·π·Di) + ln(ro/ri)/(2π·kp) + ln((ro+ri)/ro)/(2π·ks)<br>h = Nu·ka/Di</p></div><div><h3><span class="a">الفرضيات والمصادر</span><span class="e">Assumptions and sources</span></h3><p><span class="a">نظام مستقر، وهواء جاف، وأنبوب واحد مستقيم أملس. سماكة حلقة التربة المقاومة للحرارة تساوي نصف قطر الأنبوب. لا يشمل الحساب تشبّع التربة بالحرارة بعد ساعات طويلة ولا التكثف، فيكون التبريد الفعلي أقل عند التشغيل الطويل.</span><span class="e">Steady state, dry air and one straight smooth pipe. The soil ring that resists heat is one pipe radius thick. Soil saturation over many hours and condensation are not included, so long daily use will cool less than shown.</span></p><p><span class="a">حرارة التربة: Kasuda وArchenbach (1965). عدد Nu: علاقة Gnielinski (1976) للجريان المضطرب، و3.66 للجريان الصفائحي، مع استيفاء بين Re ‏2300 و3000. قيم التربة: Oke (1987).</span><span class="e">Soil temperature: Kasuda and Archenbach (1965). Nu: Gnielinski (1976) for turbulent flow, 3.66 for laminar flow, with interpolation between Re 2300 and 3000. Soil presets: Oke, Boundary Layer Climates (1987).</span></p></div></div></section>
+
+<section class="band sand" id="wall"><h2><span class="a">عزل الجدران والأسقف</span><span class="e">Wall and roof insulation</span></h2><p><span class="a">رتّب طبقات الجدار من الخارج إلى الداخل وشاهد كمية الحرارة الداخلة.</span><span class="e">Build the wall from outside to inside and see how much heat gets in.</span></p><div class="tool"><div class="in" id="wall-in"></div><div class="out" id="wall-out"></div></div>
+<div class="how"><div><h3><span class="a">المعادلات</span><span class="e">Equations</span></h3><p class="eq">R = Rsi + Σ(d/k) + Rse<br>U = 1/R<br>Tsol-air = To + a·G·Rse<br>Q = U·S·(Tsol-air − Ti)</p></div><div><h3><span class="a">الفرضيات والمصادر</span><span class="e">Assumptions and sources</span></h3><p><span class="a">نظام مستقر، فلا يشمل التأخر الزمني للجدران الثقيلة. يُهمل الإشعاع نحو السماء. المقاومات السطحية وفق ISO 6946: ‏Rse = 0.04، وRsi = 0.13 للجدار و0.17 للسقف المسخّن من الأعلى.</span><span class="e">Steady state, so the delay caused by heavy walls is not included. Heat radiated to the night sky is ignored. Surface resistances follow ISO 6946: Rse 0.04; Rsi 0.13 for a wall and 0.17 for a roof heated from above.</span></p><p><span class="a">قيم التوصيل نموذجية ويمكنك تعديلها. قيمة طوب شماريخ النخيل 0.106 W/m·K مأخوذة من</span><span class="e">Conductivities are typical values that you can edit. The date palm brick value, 0.106 W/m·K, is from</span> <a href="https://doi.org/10.1016/j.energy.2023.128453">Belatrache et al., Energy, 2023</a>.</p></div></div></section>
+
+<section class="band" id="solar"><h2><span class="a">الألواح الشمسية في الحر والغبار</span><span class="e">Solar panels in heat and dust</span></h2><p><span class="a">كم يضيع من القدرة، وكم يعيد التبريد منها؟</span><span class="e">How much power is lost, and how much does cooling bring back?</span></p><div class="tool"><div class="in" id="solar-in"></div><div class="out" id="solar-out"></div></div>
+<div class="how"><div><h3><span class="a">المعادلات</span><span class="e">Equations</span></h3><p class="eq">Tc = Ta + (NOCT − 20)/800 · G<br>P = N·Pstc·(G/1000)·[1 + γ(Tc − 25)]·(1 − s)<br>s = daily dust loss × days</p></div><div><h3><span class="a">الفرضيات والمصادر</span><span class="e">Assumptions and sources</span></h3><p><span class="a">الألواح متجهة نحو الشمس، دون ظل أو فواقد أسلاك أو عاكس. لا يشمل الحساب الرياح. يزداد فاقد الغبار بالقدر نفسه كل يوم.</span><span class="e">Panels face the sun and have no shade, wiring or inverter losses. Wind is not included. Dust loss grows evenly each day.</span></p><p><span class="a">حرارة الخلية: نموذج NOCT المعياري. قد تفقد الألواح الحقيقية أكثر مما يبيّنه النموذج. في تجربتنا بورقلة رفع التبريد القدرة من 272.1 إلى 350.5 واط:</span><span class="e">Cell temperature: standard NOCT model. Real panels can lose more than this model shows. In our Ouargla test, cooling raised output from 272.1 W to 350.5 W:</span> <a href="https://doi.org/10.1016/j.applthermaleng.2026.130257">Chaich et al., 2026</a>.</p></div></div></section>
+</main>
+<footer class="band" style="padding-block:32px"><p><span class="a">هذه الأدوات للتقدير في الدراسة والتصميم الأولي، وليست للتنفيذ النهائي.</span><span class="e">These tools give estimates for study and early design, not for final construction.</span> <a href="mailto:belatrache.djamel@univ-ouargla.dz"><bdi>belatrache.djamel@univ-ouargla.dz</bdi></a></p></footer>
+<script>{
+const $=i=>document.getElementById(i),R=document.documentElement,ar=()=>R.lang==='ar',t=(e,a)=>ar()?a:e;
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const b=(e,a)=>`<span class="e">${e}</span><span class="a">${a}</span>`,L=s=>`<bdi dir="ltr">${s}</bdi>`;
+const f=(x,d=1)=>x.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
+// id, English, Arabic, unit, default, min, max
+const F={
+earth:[['Pipe','الأنبوب'],['L','Length','الطول','m',30,1,200],['D','Inner diameter','القطر الداخلي','mm',120,20,1000],['w','Wall thickness','سماكة الجدار','mm',3,.5,50],['kp','Pipe conductivity','توصيل الأنبوب','W/m·K',.16,.05,400],['z','Depth','العمق','m',5,.3,15],['v','Air speed','سرعة الهواء','m/s',2,.1,15],
+['Air and soil','الهواء والتربة'],['Ti','Air entering the pipe','حرارة الهواء الداخل','°C',45,-20,60],['mo','','','',7,1,12],['soil','','','','sd'],['ks','Soil conductivity','توصيل التربة','W/m·K',.3,.1,5],['al','Soil diffusivity','انتشارية التربة','m²/day',.0207,.005,.2],['Tm','Mean ground temperature','متوسط حرارة الأرض','°C',25,-5,40],['A','Yearly swing at surface, ±','التغير السنوي عند السطح، ±','°C',12,0,30],['t0','Coldest day of the year','أبرد يوم في السنة','1–365',20,1,365]],
+wall:[['Conditions','الظروف'],['ty','','','','w'],['S','Area','المساحة','m²',20,.1,10000],['To','Outdoor air','حرارة الخارج','°C',45,-30,60],['Tin','Indoor air','حرارة الداخل','°C',25,5,40],['G','Sun on the surface','الإشعاع على السطح','W/m²',400,0,1200],['a','Share of sun absorbed','نسبة الامتصاص','0–1',.6,0,1]],
+solar:[['Panels','الألواح'],['P','Rated power of one panel','القدرة الاسمية للوح','W',390,1,1000],['N','Number of panels','عدد الألواح','',1,1,100000],['g','Power change with heat','تغير القدرة مع الحرارة','%/°C',-.35,-1,0],['no','NOCT','NOCT','°C',45,30,70],
+['Weather and dust','الطقس والغبار'],['G2','Sunlight','الإشعاع الشمسي','W/m²',980,10,1300],['Ta','Outdoor air','حرارة الهواء','°C',40,-30,60],['du','Dust loss per day','فاقد الغبار اليومي','%',.3,0,5],['dd','Days since cleaning','أيام منذ التنظيف','',14,0,365],['Tk','Panel temperature with cooling','حرارة اللوح مع التبريد','°C',37,0,90]]};
+const SO={sd:['Dry sand','رمل جاف',.3,.0207],sw:['Saturated sand','رمل مشبع بالماء',2.2,.0639],cd:['Dry clay','طين جاف',.25,.0156],cw:['Saturated clay','طين مشبع بالماء',1.58,.0441],x:['My own values','قيمي الخاصة']};
+const MO=[['January','جانفي'],['February','فيفري'],['March','مارس'],['April','أفريل'],['May','ماي'],['June','جوان'],['July','جويلية'],['August','أوت'],['September','سبتمبر'],['October','أكتوبر'],['November','نوفمبر'],['December','ديسمبر']],MID=[15,46,74,105,135,166,196,227,258,288,319,349];
+// English, Arabic, conductivity, colour
+const M={con:['Concrete','خرسانة',1.75,'#8d979b'],blk:['Hollow concrete block','طوب إسمنتي مجوف',1.1,'#a9aeb0'],brk:['Hollow clay brick','آجر مجوف',.48,'#c4663f'],mor:['Cement mortar','ملاط إسمنتي',1.4,'#b9b2a4'],gyp:['Gypsum plaster','جبس',.35,'#eee6d6'],eps:['Expanded polystyrene','بوليسترين',.04,'#f7f9fa'],wool:['Glass wool','صوف زجاجي',.04,'#f3d36b'],ado:['Earth brick','طوب طيني',.8,'#b07a45'],palm:['Date palm spikelet brick','طوب شماريخ النخيل',.106,'#8a6a2f'],x:['Other','مادة أخرى',1,'#6f93a0']};
+const LD=[['mor',2,1.4],['brk',15,.48],['eps',4,.04],['brk',10,.48],['gyp',2,.35]];
+let V={},W=LD.map(x=>[...x]);
+const defs=()=>Object.values(F).flat().filter(x=>x.length>2).forEach(x=>V[x[0]]=x[4]);defs();
+try{const s=JSON.parse(load('tools')||'null');if(s){for(const k in V)if(k in s.V)V[k]=s.V[k];if(Array.isArray(s.W)&&s.W.length)W=s.W.filter(x=>M[x[0]])}}catch{}
+const keep=()=>save('tools',JSON.stringify({V,W}));
+const sel=(id,lab,opts)=>`<label>${lab}<select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${String(V[id])===String(v)?' selected':''}>${n}</option>`).join('')}</select></label>`;
+function fields(k){
+ return F[k].map(x=>x.length===2?`<h3>${t(...x)}</h3>`:x[0]==='mo'?sel('mo',t('Month','الشهر'),MO.map((m,i)=>[i+1,t(...m)])):x[0]==='soil'?sel('soil',t('Soil','نوع التربة'),Object.entries(SO).map(([a,m])=>[a,t(m[0],m[1])])):x[0]==='ty'?sel('ty',t('Surface','السطح'),[['w',t('Wall','جدار')],['r',t('Roof','سقف')]]):`<label>${t(x[1],x[2])}${x[3]?` (${L(x[3])})`:''}<input id="${x[0]}" type="number" inputmode="decimal" step="any" min="${x[5]}" max="${x[6]}" value="${V[x[0]]}"></label>`).join('');
+}
+function layers(){return `<h3>${t('Layers, outside to inside','الطبقات، من الخارج إلى الداخل')}</h3>`+W.map((l,i)=>`<div class="lay"><label>${t('Material','المادة')}<select id="m${i}" data-i="${i}" data-j="0">${Object.entries(M).map(([k,m])=>`<option value="${k}"${k===l[0]?' selected':''}>${t(m[0],m[1])}</option>`).join('')}</select></label><label>${L('cm')}<input id="d${i}" data-i="${i}" data-j="1" type="number" inputmode="decimal" step="any" min="0.1" max="200" value="${l[1]}"></label><label>${L('W/m·K')}<input id="k${i}" data-i="${i}" data-j="2" type="number" inputmode="decimal" step="any" min="0.01" max="400" value="${l[2]}"></label><button type="button" data-x="${i}" aria-label="${t('Remove layer','حذف الطبقة')}"${W.length<2?' disabled':''}>×</button></div>`).join('')+(W.length<8?`<button class="add" type="button" data-add>${t('Add a layer','إضافة طبقة')}</button>`:'')}
+const kv=a=>`<div class="kv">${a.map(([v,n])=>`<div><b>${L(v)}</b>${n}</div>`).join('')}</div>`;
+const btns=k=>`<div class="btns"><button type="button" data-copy="${k}">${t('Copy results','نسخ النتائج')}</button><button type="button" data-reset="${k}">${t('Reset','إعادة الضبط')}</button></div>`;
+const bad=k=>`<p class="msg">${t('Fix the fields marked in red to see the result.','صحّح الخانات المحددة بالأحمر لتظهر النتيجة.')}</p>${btns(k)}`;
+function valid(k){let ok=true;$(k+'-in').querySelectorAll('input').forEach(e=>{const v=e.value===''?NaN:+e.value,g=v>=+e.min&&v<=+e.max;e.setAttribute('aria-invalid',!g);if(!g){ok=false;e.title=`${e.min} – ${e.max}`}else e.title=''});return ok}
+function soilT(z,day,Tm,A,al,t0){const q=Math.sqrt(Math.PI/(365*al));return Tm-A*Math.exp(-z*q)*Math.cos(2*Math.PI/365*(day-t0-z/2*Math.sqrt(365/(Math.PI*al))))}
+function earth(o){
+ const Ts=soilT(o.z,MID[o.mo-1],o.Tm,o.A,o.al,o.t0),K=(o.Ti+Ts)/2+273.15,rho=101325/(287.05*K),mu=1.716e-5*(K/273.15)**1.5*(273.15+110.4)/(K+110.4),ka=.02624*(K/300)**.8646,cp=1006,Pr=mu*cp/ka;
+ const ri=o.D/2000,ro=ri+o.w/1000,D=2*ri,Re=rho*o.v*D/mu,ff=r=>(.79*Math.log(r)-1.64)**-2,gn=r=>{const c=ff(r)/8;return c*(r-1000)*Pr/(1+12.7*Math.sqrt(c)*(Pr**(2/3)-1))};
+ const Nu=Re<2300?3.66:Re<3000?3.66+(gn(3000)-3.66)*(Re-2300)/700:gn(Re),h=Nu*ka/D,fr=Re<2300?64/Re:Re<3000?64/2300+(ff(3000)-64/2300)*(Re-2300)/700:ff(Re);
+ const r=1/(h*Math.PI*D)+Math.log(ro/ri)/(2*Math.PI*o.kp)+Math.log((ro+ri)/ro)/(2*Math.PI*o.ks),m=rho*Math.PI*ri*ri*o.v,X=m*cp*r,at=x=>Ts+(o.Ti-Ts)*Math.exp(-x/X);
+ return {Ts,Re,Nu,h,X,at,To:at(o.L),Q:m*cp*(o.Ti-at(o.L)),eff:1-Math.exp(-o.L/X),dP:fr*o.L/D*rho*o.v**2/2,flow:Math.PI*ri*ri*o.v*3600,L90:X*Math.log(10)};
+}
+function wall(o,lay){
+ const Rse=.04,Rsi=o.ty==='r'?.17:.13,rs=lay.map(l=>l[1]/100/l[2]),Rt=Rse+Rsi+rs.reduce((a,c)=>a+c,0),Te=o.To+o.a*o.G*Rse,q=(Te-o.Tin)/Rt;
+ let T=Te-q*Rse;const Tn=[T,...rs.map(r=>T-=q*r)];return {rs,Rt,U:1/Rt,Te,q,Q:q*o.S,Tn};
+}
+function solar(o){
+ const Tc=o.Ta+(o.no-20)/800*o.G2,base=o.N*o.P*o.G2/1000,k=T=>Math.max(0,1+o.g/100*(T-25)),s=Math.min(1,o.du*o.dd/100);
+ const P=base*k(Tc)*(1-s);return {Tc,base,heat:base*(1-k(Tc)),dust:base*k(Tc)*s,P,cool:base*k(o.Tk)*(1-s),clean:base*k(Tc),s};
+}
+let last={};
+const draw={
+earth(){
+ const r=earth(V),w=$('earth-out').clientWidth-60,H=210,lo=Math.min(r.Ts,V.Ti)-2,hi=Math.max(r.Ts,V.Ti)+2,x=s=>36+(w-44)*s/V.L,y=T=>20+(H-50)*(hi-T)/(hi-lo),warm=r.To>V.Ti+.05,pw=Math.abs(r.Q);
+ last.earth=[[t('Air leaving the pipe','حرارة الهواء الخارج'),f(r.To)+' °C'],[t('Soil temperature','حرارة التربة'),f(r.Ts)+' °C'],[warm?t('Heating power','قدرة التدفئة'):t('Cooling power','قدرة التبريد'),f(pw,0)+' W'],[t('Efficiency','الفعالية'),f(r.eff*100,0)+' %'],[t('Length for 90% efficiency','الطول اللازم لفعالية 90%'),f(r.L90,0)+' m'],[t('Air flow','تدفق الهواء'),f(r.flow,0)+' m³/h'],[t('Pressure drop','هبوط الضغط'),f(r.dP)+' Pa'],[t('Reynolds number','عدد رينولدز'),f(r.Re,0)]];
+ const q=last.earth,tip=Math.abs(V.Ti-r.Ts)<2?t('The soil is almost as warm as the air, so the pipe changes little.','حرارة التربة قريبة من حرارة الهواء، فلا يفيد الأنبوب كثيرًا.'):r.eff<.6?t('A longer or narrower pipe, or slower air, would bring the air closer to the soil temperature.','أنبوب أطول أو أضيق، أو هواء أبطأ، يقرّب الهواء من حرارة التربة.'):r.eff>.97?t('The last metres of pipe do almost nothing. A shorter pipe would work nearly as well.','الأمتار الأخيرة لا تضيف شيئًا تقريبًا. أنبوب أقصر يعطي نتيجة قريبة.'):'';
+ const pts=Array.from({length:41},(_,i)=>`${x(V.L*i/40).toFixed(1)},${y(r.at(V.L*i/40)).toFixed(1)}`).join(' ');
+ $('earth-out').innerHTML=`<p class="big">${L(q[0][1])}</p><p>${q[0][0]}</p><svg class="pic" direction="ltr" viewBox="0 0 ${w} ${H}" role="img" aria-label="${t('Air temperature along the pipe','حرارة الهواء على طول الأنبوب')}"><defs><linearGradient id="gr"><stop stop-color="${warm?'#2aa9d2':'#ff7a59'}"/><stop offset="1" stop-color="${warm?'#ff7a59':'#7fdcf5'}"/></linearGradient></defs><path d="M36 ${y(r.Ts)}H${w-8}" stroke="#ffd07a" stroke-dasharray="6 6" stroke-width="2"/><polyline points="${pts}" fill="none" stroke="url(#gr)" stroke-width="5" stroke-linecap="round"/><path d="M36 ${H-28}H${w-8}" stroke="#ffffff66"/><text x="36" y="${H-8}">0 m</text><text x="${w-8}" y="${H-8}" text-anchor="end">${V.L} m</text><text x="44" y="${y(V.Ti)+(warm?20:-8)}">${f(V.Ti,0)} °C</text><text x="44" y="${y(r.Ts)+(warm?18:-8)}">${t('Soil','التربة')} ${f(r.Ts)} °C</text></svg>${kv(q.slice(1).map(a=>[a[1],a[0]]))}<p class="msg">${tip}</p>${btns('earth')}`;
+},
+wall(){
+ const r=wall(V,W),w=$('wall-out').clientWidth-60,H=210,sum=W.reduce((a,l)=>a+ +l[1],0),x0=44,ww=w-88,all=[...r.Tn,r.Te,V.Tin],lo=Math.min(...all)-2,hi=Math.max(...all)+2,y=T=>16+(H-50)*(hi-T)/(hi-lo),out=r.Q<0,best=r.rs.indexOf(Math.max(...r.rs));
+ let x=x0;const xs=[x0],rc=W.map(l=>{const d=ww*l[1]/sum,s=`<rect x="${x}" y="6" width="${d}" height="${H-34}" fill="${M[l[0]][3]}" stroke="#0b3d50"/>`;x+=d;xs.push(x);return s}).join('');
+ last.wall=[[out?t('Heat leaving','الحرارة الخارجة'):t('Heat entering','الحرارة الداخلة'),f(Math.abs(r.Q),0)+' W'],[t('U-value','معامل الانتقال U'),f(r.U,2)+' W/m²·K'],[t('Total resistance','المقاومة الكلية'),f(r.Rt,2)+' m²·K/W'],[t('Outer surface','السطح الخارجي'),f(r.Tn[0])+' °C'],[t('Inner surface','السطح الداخلي'),f(r.Tn.at(-1))+' °C'],[t('Heat in 24 h at these conditions','الحرارة في 24 ساعة بهذه الظروف'),f(Math.abs(r.Q)*.024)+' kWh']];
+ const q=last.wall;$('wall-out').innerHTML=`<p class="big">${L(q[0][1])}</p><p>${q[0][0]}</p><svg class="pic" direction="ltr" viewBox="0 0 ${w} ${H}" role="img" aria-label="${t('Wall section with temperature line','مقطع الجدار مع خط الحرارة')}">${rc}<polyline points="8,${y(r.Te)} ${r.Tn.map((T,i)=>xs[i].toFixed(1)+','+y(T).toFixed(1)).join(' ')} ${w-8},${y(V.Tin)}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="8,${y(r.Te)} ${r.Tn.map((T,i)=>xs[i].toFixed(1)+','+y(T).toFixed(1)).join(' ')} ${w-8},${y(V.Tin)}" fill="none" stroke="#d6351a" stroke-width="4" stroke-linejoin="round"/><text x="0" y="${H-6}">${t('Outside','الخارج')}</text><text x="${w}" y="${H-6}" text-anchor="end">${t('Inside','الداخل')}</text></svg>${kv(q.slice(1).map(a=>[a[1],a[0]]))}<p class="msg">${t(`${M[W[best][0]][0]} gives ${f(r.rs[best]/r.Rt*100,0)}% of the total resistance.`,`طبقة «${M[W[best][0]][1]}» تعطي ${f(r.rs[best]/r.Rt*100,0)}% من المقاومة الكلية.`)}</p>${btns('wall')}`;
+},
+solar(){
+ const r=solar(V),g=r.cool-r.P,u=V.N*V.P>=5000?[1000,2,' kW']:[1,0,' W'],p=x=>f(x/u[0],u[1])+u[2],pc=x=>r.base?x/r.base*100:0,row=(n,x,c)=>`<div><p><span>${n}</span>${L(p(x))}</p><i style="width:${Math.max(0,pc(x))}%;background:${c}"></i></div>`;
+ last.solar=[[t('Power now','القدرة الحالية'),p(r.P)],[t('Cell temperature','حرارة الخلية'),f(r.Tc)+' °C'],[t('Lost to heat','فاقد الحرارة'),p(r.heat)],[t('Lost to dust','فاقد الغبار'),p(r.dust)],[t('Power with cooling','القدرة مع التبريد'),p(r.cool)],[t('Change from cooling','أثر التبريد'),r.P?(g>=0?'+':'')+f(g/r.P*100)+' %':'0 %']];
+ const q=last.solar,tip=V.Tk>=r.Tc?t('The cooled temperature is not below the cell temperature, so cooling brings nothing here.','حرارة التبريد ليست أقل من حرارة الخلية، فلا فائدة من التبريد هنا.'):r.dust>g?t('Cleaning the panels would bring back more power than cooling them.','تنظيف الألواح يعيد قدرة أكبر مما يعيده تبريدها.'):t('Cooling the panels would bring back more power than cleaning them.','تبريد الألواح يعيد قدرة أكبر مما يعيده تنظيفها.');
+ $('solar-out').innerHTML=`<p class="big">${L(q[0][1])}</p><p>${q[0][0]}</p><div class="rows">${row(t('At 25 °C, clean','عند 25 °م، نظيف'),r.base,'#ffd07a')}${row(t('Hot, clean','ساخن، نظيف'),r.clean,'#ff9d80')}${row(t('Hot, dusty (now)','ساخن، مغبرّ (الآن)'),r.P,'#ff7a59')}${row(t('Cooled, dusty','مبرَّد، مغبرّ'),r.cool,'#7fdcf5')}</div>${kv(q.slice(1).map(a=>[a[1],a[0]]))}<p class="msg">${tip}</p>${btns('solar')}`;
+}};
+const up=k=>{if(valid(k))draw[k]();else $(k+'-out').innerHTML=bad(k)};
+function build(k){$(k+'-in').innerHTML=k==='wall'?layers()+fields(k):fields(k);up(k)}
+const every=()=>['earth','wall','solar'].forEach(build);
+for(const k of ['earth','wall','solar']){
+ $(k+'-in').addEventListener('input',e=>{const el=e.target,i=el.dataset.i,v=el.type==='number'?(el.value===''?null:+el.value):el.value;
+  if(i!==undefined){W[i][el.dataset.j]=v;if(el.dataset.j==='0'){if(v!=='x')W[i][2]=M[v][2];$('k'+i).value=W[i][2]}}
+  else{V[el.id]=el.id==='mo'?+v:v;if(el.id==='soil'&&v!=='x'){[,,V.ks,V.al]=SO[v];$('ks').value=V.ks;$('al').value=V.al}if(el.id==='ks'||el.id==='al'){V.soil='x';$('soil').value='x'}}
+  if(valid(k))keep();up(k)});
+ $(k+'-in').addEventListener('click',e=>{const d=e.target.dataset;if(d.x!==undefined){W.splice(+d.x,1);keep();build('wall')}else if('add' in d){W.push(['eps',3,.04]);keep();build('wall')}});
+ $(k+'-out').addEventListener('click',async e=>{const d=e.target.dataset;if(d.reset){F[k].filter(x=>x.length>2).forEach(x=>V[x[0]]=x[4]);if(k==='wall')W=LD.map(x=>[...x]);keep();build(k)}
+  if(d.copy&&valid(k)){const o=e.target;const ins=F[k].filter(x=>x.length>2).map(x=>x[0]==='mo'?`${t('Month','الشهر')}: ${t(...MO[V.mo-1])}`:x[0]==='soil'?`${t('Soil','التربة')}: ${t(...SO[V.soil])}`:x[0]==='ty'?`${t('Surface','السطح')}: ${V.ty==='r'?t('Roof','سقف'):t('Wall','جدار')}`:`${t(x[1],x[2])}: ${V[x[0]]} ${x[3]}`);if(k==='wall')ins.push(...W.map(l=>`${t(M[l[0]][0],M[l[0]][1])}: ${l[1]} cm, ${l[2]} W/m·K`));
+   try{await navigator.clipboard.writeText([...last[k].map(a=>a.join(': ')),'',...ins,'','https://dbelatrache.github.io/tools.html#'+k].join('\n'));o.textContent=t('Copied','تم النسخ')}catch{o.textContent=t('Copy failed','تعذّر النسخ')}setTimeout(()=>{o.textContent=t('Copy results','نسخ النتائج')},1600)}});
+}
+function lang(l){R.lang=l;R.dir=l==='ar'?'rtl':'ltr';save('lang',l)}
+$('lang').onclick=()=>{lang(ar()?'en':'ar');every()};
+$('theme').onclick=()=>{const d=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;R.dataset.theme=d?'light':'dark';save('theme',R.dataset.theme)};
+const l=load('lang');if(l==='ar'||l==='en')lang(l);
+every();let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wd){wd=innerWidth;['earth','wall','solar'].forEach(up)}});
+window.calc={earth,wall,solar};
+}</script></body></html>
